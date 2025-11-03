@@ -3,7 +3,7 @@
 -- Версия: шаблон без функций
 
 -- Подключаем библиотеку
-local redzlib = loadstring(readfile("Sourtce.lua.txt"))()
+local redzlib = loadstring(game:HttpGet("https://raw.githubusercontent.com/Jqzwctiktok/JqzwcScript/main/Gaga"))()
 
 -- Настройки темы и иконки
 local theme = "Purple"
