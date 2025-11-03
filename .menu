@@ -1,0 +1,149 @@
+-- ⚙️ Delta Menu GUI (Visual Template)
+-- Использует библиотеку redzlib из "Sourtce.lua.txt"
+-- Версия: шаблон без функций
+
+-- Подключаем библиотеку
+local redzlib = loadstring(readfile("Sourtce.lua.txt"))()
+
+-- Настройки темы и иконки
+local theme = "Purple"
+local imageUrl = "https://files.catbox.moe/t4jev4.webp"
+
+-- Получаем сервисы
+local CoreGui = game:GetService("CoreGui")
+local TweenService = game:GetService("TweenService")
+
+-- 🟣 Создаём маленькую кнопку (стартовое меню)
+local ButtonFrame = Instance.new("ImageButton")
+ButtonFrame.Name = "MenuButton"
+ButtonFrame.Parent = CoreGui
+ButtonFrame.Image = imageUrl
+ButtonFrame.Size = UDim2.new(0, 60, 0, 60)
+ButtonFrame.Position = UDim2.new(0.05, 0, 0.4, 0)
+ButtonFrame.BackgroundTransparency = 1
+ButtonFrame.BorderSizePixel = 0
+ButtonFrame.ScaleType = Enum.ScaleType.Fit
+ButtonFrame.AutoButtonColor = true
+
+local Corner = Instance.new("UICorner")
+Corner.CornerRadius = UDim.new(1, 0)
+Corner.Parent = ButtonFrame
+
+-- Эффект нажатия
+local function animateClick(obj)
+	local tweenIn = TweenService:Create(obj, TweenInfo.new(0.15, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {Size = UDim2.new(0, 55, 0, 55)})
+	local tweenOut = TweenService:Create(obj, TweenInfo.new(0.15, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {Size = UDim2.new(0, 60, 0, 60)})
+	tweenIn:Play()
+	tweenIn.Completed:Wait()
+	tweenOut:Play()
+end
+
+-- 🪟 Создаём главное окно
+local Window = redzlib:CreateWindow({
+	Title = "Delta Menu",
+	SubTitle = "Visual GUI Template",
+	Size = UDim2.new(0, 550, 0, 380),
+	Theme = theme
+})
+
+-------------------------------------------------------
+-- 📁 ВКЛАДКА 1: Телепорт
+-------------------------------------------------------
+local Tab1 = Window:CreateTab({Name = "Телепорт", Icon = "navigation"})
+
+Tab1:CreateLabel("Функции телепорта:")
+
+Tab1:CreateButton({
+	Name = "Телепорт к старту",
+	Callback = function()
+		print("Функция телепорта к старту (добавь сюда код)")
+	end
+})
+
+Tab1:CreateButton({
+	Name = "Телепорт к боссу",
+	Callback = function()
+		print("Функция телепорта к боссу (добавь сюда код)")
+	end
+})
+
+-------------------------------------------------------
+-- 🖱️ ВКЛАДКА 2: Автоклик
+-------------------------------------------------------
+local Tab2 = Window:CreateTab({Name = "Автоклик", Icon = "mouse"})
+
+Tab2:CreateLabel("Настройки автоклика:")
+
+Tab2:CreateToggle({
+	Name = "Включить автоклик",
+	Default = false,
+	Callback = function(value)
+		print("Автоклик:", value)
+	end
+})
+
+Tab2:CreateSlider({
+	Name = "Задержка клика (мс)",
+	Min = 50,
+	Max = 1000,
+	Default = 200,
+	Callback = function(value)
+		print("Задержка:", value)
+	end
+})
+
+-------------------------------------------------------
+-- ⚔️ ВКЛАДКА 3: Фарм
+-------------------------------------------------------
+local Tab3 = Window:CreateTab({Name = "Фарм", Icon = "swords"})
+
+Tab3:CreateLabel("Фарм-параметры:")
+
+Tab3:CreateToggle({
+	Name = "Автофарм включен",
+	Default = false,
+	Callback = function(value)
+		print("Автофарм:", value)
+	end
+})
+
+Tab3:CreateButton({
+	Name = "Фарм ближайших врагов",
+	Callback = function()
+		print("Фарм ближайших врагов (добавь сюда код)")
+	end
+})
+
+-------------------------------------------------------
+-- ⚙️ ВКЛАДКА 4: Настройки
+-------------------------------------------------------
+local Tab4 = Window:CreateTab({Name = "Настройки", Icon = "settings"})
+
+Tab4:CreateLabel("Общие настройки интерфейса:")
+
+Tab4:CreateButton({
+	Name = "Изменить тему",
+	Callback = function()
+		print("Тема переключена (пример)")
+	end
+})
+
+Tab4:CreateSlider({
+	Name = "Размер окна",
+	Min = 300,
+	Max = 700,
+	Default = 550,
+	Callback = function(value)
+		print("Размер окна:", value)
+	end
+})
+
+-------------------------------------------------------
+-- 🔘 Открытие и закрытие меню
+-------------------------------------------------------
+local menuVisible = false
+ButtonFrame.MouseButton1Click:Connect(function()
+	animateClick(ButtonFrame)
+	menuVisible = not menuVisible
+	Window:Toggle(menuVisible)
+end)
